@@ -50,12 +50,14 @@ def registrar_usuario(nombre, apellido, email, password):
     res = supabase.table("usuarios").insert(nuevo_usuario).execute()
 
     if res.data:
-        user_id = res.data[0]['id']
+        user = res.data[0]
+        user_id = user['id']
         # Cargar categorías por defecto para el nuevo usuario
         cats_iniciales = [{"user_id": user_id, "nombre": c, "tipo": "Gasto"} for c in CATEGORIAS_GASTO_DEFAULT] + \
                          [{"user_id": user_id, "nombre": c, "tipo": "Ingreso"} for c in CATEGORIAS_INGRESO_DEFAULT]
         supabase.table("categorias").insert(cats_iniciales).execute()
         return True, "Cuenta creada exitosamente. Ahora puedes iniciar sesión."
+
     else:
         return False, "Error al crear la cuenta."
 
