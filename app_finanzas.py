@@ -50,13 +50,14 @@ def registrar_usuario(nombre, apellido, email, password):
     res = supabase.table("usuarios").insert(nuevo_usuario).execute()
 
     if res.data:
-        user_id = res.data[0]["id"]
+        user_id = res.data[0]['id']
         # Cargar categorías por defecto para el nuevo usuario
         cats_iniciales = [{"user_id": user_id, "nombre": c, "tipo": "Gasto"} for c in CATEGORIAS_GASTO_DEFAULT] + \
                          [{"user_id": user_id, "nombre": c, "tipo": "Ingreso"} for c in CATEGORIAS_INGRESO_DEFAULT]
         supabase.table("categorias").insert(cats_iniciales).execute()
         return True, "Cuenta creada exitosamente. Ahora puedes iniciar sesión."
-    return False, "Error al crear la cuenta."
+    else:
+        return False, "Error al crear la cuenta."
 
 def iniciar_sesion(email, password):
     email_limpio = email.strip().lower()
@@ -108,13 +109,12 @@ def mostrar_autenticacion():
                             st.error(f"⚠️ {mensaje}")
                     else:
                         st.warning("⚠️ Completa todos los campos (contraseña mínimo 4 caracteres).")
-                        st.stop()
+        st.stop()
 
 mostrar_autenticacion()
 
 # Datos del usuario autenticado
 usuario_actual = st.session_state["usuario"]
-
 USER_ID = usuario_actual["id"]
 
 # --- FUNCIONES DE BASE DE DATOS POR USUARIO ---
