@@ -110,8 +110,7 @@ def mostrar_autenticacion():
                         st.warning("⚠️ Completa todos los campos (contraseña mínimo 4 caracteres).")
                         st.stop()
 
-    mostrar_autenticacion()
-
+mostrar_autenticacion()
 
 # Datos del usuario autenticado
 usuario_actual = st.session_state["usuario"]
